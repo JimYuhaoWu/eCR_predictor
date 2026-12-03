@@ -234,7 +234,11 @@ def _load_eds(subset: str | None) -> dict[str, str]:
     Library ED names are not unique: a name can carry several distinct
     sequences (1,148 of 5,530 names do), so keying on name alone kept the first
     row reached and discarded 1,439 of 6,969 rows, with the survivor decided by
-    row order. A name carrying one sequence keeps that name as its key; a name
+    row order. Those counts are of `module_library.db`, which is what
+    `load_eds()` reads and which is gitignored and rebuilt separately, so they
+    move with the DB; the committed `module_library.tsv` snapshot carries 7,701
+    ED rows, of which bare-name keying would leave 2,167 unreached.
+    A name carrying one sequence keeps that name as its key; a name
     carrying several yields one key per sequence, suffixed with a short digest
     of that sequence ("NAME~a1b2c3"), so every distinct ED reaches the design
     run and the key is reproducible across runs and rebuilds. Rows that are
